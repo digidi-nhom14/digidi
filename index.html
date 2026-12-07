@@ -385,7 +385,7 @@ footer b{color:#fff}
   <div>
     <p><b>Digi Di</b> – Chọn màu ảnh bạn thích, nhận ảnh đẹp trong 24 giờ.</p>
     <p>Dự án khởi nghiệp của Nhóm 14, lớp TH_25DMC08, Trường Đại học Tài chính – Marketing. Trang đang trong giai đoạn thử nghiệm.</p>
-    <p>Ảnh mẫu Canon IXY 800 IS, Canon M10, Canon R100 do nhóm tự chụp. Ảnh Sony ZV-E10 và Fujifilm X100 là ảnh minh họa.</p>
+    <p>Toàn bộ ảnh máy và ảnh mẫu trên trang do Nhóm 14 tự chụp.</p>
   </div>
   <div>
     <p><b>Liên hệ</b></p>
@@ -454,7 +454,7 @@ const CONFIG = {
         "https://i.ibb.co/p6PsDw4g/IMG-1602.jpg",
         "https://i.ibb.co/sdys9YPB/IMG-1604.jpg",
         "https://i.ibb.co/gZ5MDJQD/IMG-1603.jpg"
-      ], credit: "Ảnh minh họa" },
+      ], credit: "" },
     { id: "x100",  name: "Fujifilm X100", price: 280000, group: "travel",
       tag: "Màu phim", desc: "Màu phim giàu tính thẩm mỹ.",
       use: "Du lịch, nhiếp ảnh cá nhân",
@@ -463,7 +463,7 @@ const CONFIG = {
         "https://i.ibb.co/Z6Vp3x2r/IMG-1606.jpg",
         "https://i.ibb.co/Y7YZZc11/IMG-1607.jpg",
         "https://i.ibb.co/3mb7BJ9c/IMG-1608.jpg"
-      ], credit: "Ảnh minh họa" }
+      ], credit: "" }
   ],
   shipFees: [
     { label: "Dưới 5 km",      fee: 30000, text: "30.000đ" },
@@ -605,6 +605,7 @@ $("bookForm").addEventListener("change", update);
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-pick]"); if (!b) return;
   fCam.value = b.dataset.pick; update();
+  if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "chon-kit-" + b.dataset.pick, title: "Chọn kit", event: true });
   $("dat-lich").scrollIntoView({ behavior: "smooth" });
 });
 
@@ -647,6 +648,9 @@ $("bookForm").addEventListener("submit", e => {
   z.style.display = CONFIG.zalo ? "" : "none"; if (CONFIG.zalo) z.href = "https://zalo.me/" + CONFIG.zalo;
   f.style.display = CONFIG.googleForm ? "" : "none"; if (CONFIG.googleForm) f.href = CONFIG.googleForm;
   $("modal").classList.add("show");
+  if (window.goatcounter && window.goatcounter.count) {
+    window.goatcounter.count({ path: "gui-dat-lich-" + s.c.id, title: "Gửi yêu cầu đặt lịch: " + s.c.name, event: true });
+  }
 });
 
 $("mCopy").addEventListener("click", async () => {
@@ -663,5 +667,7 @@ $("modal").addEventListener("click", e => { if (e.target.id === "modal") $("moda
 
 update();
 </script>
+<script data-goatcounter="https://digidi-nhom14.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"32025ce925814db6adf135e23f853254","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
