@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digi Di – Thuê máy ảnh, nhận ảnh đẹp trong 24 giờ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF7F1;--card:#fff;--ink:#1F1B16;--muted:#6B6259;--line:#E8DFD3;--accent:#E4572E;--accent-d:#C2431F;--teal:#2E6F68;--teal-l:#E3F0EE;--sun:#F6C445;--sand:#F3ECE2;--radius:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.beta{background:var(--ink);color:#fff;font-size:13px;text-align:center;padding:8px 16px}
+.beta b{color:var(--sun)}
+.nav{position:sticky;top:0;z-index:50;background:rgba(251,247,241,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font-weight:800;font-size:22px;text-decoration:none;letter-spacing:-.5px}
+.logo span{color:var(--accent)}
+.nav nav{display:flex;gap:22px;font-size:15px;font-weight:500}
+.nav nav a{text-decoration:none;color:var(--muted)}
+.nav nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:999px;padding:12px 22px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;transition:.15s}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-d)}
+.btn-ghost{background:transparent;border:1.5px solid var(--ink);color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:#fff}
+.btn-sm{padding:8px 16px;font-size:14px}
+.hero{padding:72px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.eyebrow{display:inline-block;background:var(--teal-l);color:var(--teal);font-weight:600;font-size:13px;padding:6px 12px;border-radius:999px;margin-bottom:18px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.12;letter-spacing:-1.5px;font-weight:800;margin-bottom:18px}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{font-size:18px;color:var(--muted);margin-bottom:28px;max-width:560px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.trust{display:flex;flex-direction:column;gap:12px}
+.trust > div{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
+.trust .ic{flex:0 0 40px;height:40px;border-radius:12px;background:var(--teal-l);display:flex;align-items:center;justify-content:center;font-size:20px}
+.trust b{display:block;font-size:15px}
+.trust small{color:var(--muted);font-size:14px}
+section{padding:64px 0}
+.alt{background:var(--sand)}
+.sec-head{margin-bottom:32px;max-width:680px}
+.sec-head h2{font-size:clamp(26px,3.4vw,36px);letter-spacing:-.8px;line-height:1.2;margin-bottom:10px}
+.sec-head p{color:var(--muted)}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;font-weight:500;cursor:pointer;color:var(--ink)}
+.chip.active{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.cam{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.cam .photo{aspect-ratio:4/3;width:100%;object-fit:cover}
+.cam-body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.tag{align-self:flex-start;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#FDE8E1;color:var(--accent-d)}
+.cam h3{font-size:20px;letter-spacing:-.3px}
+.cam p{color:var(--muted);font-size:15px}
+.cam p b{color:var(--ink);font-weight:600}
+.samples{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.samples .ph,.samples img{aspect-ratio:1;border-radius:8px;object-fit:cover;width:100%}
+.cam p.credit{font-size:12px;color:var(--muted);font-style:italic}
+.cam-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px;border-top:1px dashed var(--line)}
+.price{font-weight:700;font-size:20px}
+.price small{font-weight:500;font-size:13px;color:var(--muted)}
+.ph{background:repeating-linear-gradient(135deg,#EFE7DC 0 12px,#F6F0E8 12px 24px);display:flex;align-items:center;justify-content:center;text-align:center;color:#9A8F82;font-size:12px;font-weight:600;padding:8px;line-height:1.4}
+.cmp-wrap{display:grid;grid-template-columns:1.3fr .7fr;gap:32px;align-items:center}
+.cmp{position:relative;aspect-ratio:3/2;max-height:80vh;margin:0 auto;border-radius:20px;overflow:hidden;user-select:none;-webkit-user-select:none;border:1px solid var(--line);background:#ddd;cursor:ew-resize;touch-action:pan-y}
+.cmp .layer{position:absolute;top:0;left:0;bottom:0;width:100%}
+.cmp .layer > *{height:100%;width:100%;object-fit:cover;pointer-events:none}
+.cmp .before{width:50%;overflow:hidden;border-right:3px solid #fff;z-index:2}
+.cmp .before > *{max-width:none}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;z-index:4;pointer-events:none}
+.cmp .handle{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.35);z-index:3;pointer-events:none;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--ink);letter-spacing:-2px}
+.cmp .lbl{position:absolute;top:14px;z-index:3;font-size:12px;font-weight:700;background:rgba(0,0,0,.6);color:#fff;padding:5px 10px;border-radius:999px;pointer-events:none}
+.cmp .lbl.l{left:14px}.cmp .lbl.r{right:14px}
+.ph-before{background:linear-gradient(135deg,#A3A3A3,#6E6E6E);color:#F2F2F2;font-size:15px;justify-content:flex-start;padding-left:10%}
+.ph-after{background:linear-gradient(135deg,#F6C445,#E4572E 60%,#2E6F68);color:#fff;font-size:15px;justify-content:flex-end;padding-right:10%}
+.pairs{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.cmp-note{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.cmp-note h3{margin-bottom:10px}
+.cmp-note ul{padding-left:18px;color:var(--muted);font-size:15px;display:grid;gap:6px}
+.kits{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.kit{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.kit .emo{font-size:28px}
+.kit p{color:var(--muted);font-size:14px;flex:1}
+.kit.soon{opacity:.65}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.step::before{counter-increment:s;content:counter(s);display:flex;width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;align-items:center;justify-content:center;margin-bottom:12px}
+.step h3{font-size:17px;margin-bottom:6px}
+.step p{color:var(--muted);font-size:14px}
+.dark{background:var(--ink);color:#fff}
+.dark .sec-head p{color:#B9B0A5}
+.terms{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.tcard{background:#2A251F;border:1px solid #3A332B;border-radius:var(--radius);padding:22px}
+.tcard h3{font-size:17px;margin-bottom:12px}
+.tcard.wide{grid-column:1/-1}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 6px;border-bottom:1px solid #3A332B;vertical-align:top}
+th{color:#B9B0A5;font-weight:500;font-size:13px}
+td:last-child,th:last-child{text-align:right}
+td:last-child{font-weight:600}
+.opt{display:grid;gap:10px}
+.opt div{background:#1F1B16;border-radius:12px;padding:12px 14px;font-size:14px;color:#D6CEC4}
+.opt b{color:#fff}
+.note{font-size:13px;color:#B9B0A5;margin-top:14px}
+.book{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:start}
+form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;display:grid;gap:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fl{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.req{color:var(--accent)}
+input[type=text],input[type=tel],input[type=date],select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:15px;background:#FFFDFA;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal)}
+.radios{display:flex;gap:10px;flex-wrap:wrap}
+.radios label{font-size:15px;font-weight:500;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;display:flex;gap:8px;align-items:center;flex:1;min-width:170px}
+.radios input{accent-color:var(--accent)}
+.radios label:has(input:checked){border-color:var(--accent);background:#FDF1EC}
+.hint{font-size:13px;color:var(--muted);margin-top:4px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;background:var(--teal-l);padding:14px;border-radius:12px;cursor:pointer}
+.consent input{margin-top:4px;accent-color:var(--teal);flex:0 0 auto}
+.err{color:#B3261E;font-size:14px;font-weight:600;display:none}
+.summary{position:sticky;top:84px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.summary h3{margin-bottom:14px}
+.sline{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:15px;border-bottom:1px dashed var(--line)}
+.sline span:first-child{color:var(--muted)}
+.sline span:last-child{text-align:right}
+.stotal{display:flex;justify-content:space-between;padding-top:14px;font-size:20px;font-weight:800}
+.free{color:var(--teal);font-weight:600}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
+.faq summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:20px;color:var(--accent);line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin-top:10px;color:var(--muted);font-size:15px}
+footer{background:var(--ink);color:#B9B0A5;padding:40px 0;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+footer p{margin-bottom:6px}
+footer b{color:#fff}
+.modal{position:fixed;inset:0;background:rgba(31,27,22,.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:100}
+.modal.show{display:flex}
+.modal-box{background:#fff;border-radius:20px;max-width:520px;width:100%;padding:28px;max-height:90vh;overflow:auto}
+.modal-box h3{font-size:22px;margin-bottom:6px}
+.modal-box pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;font-family:inherit;font-size:14px;margin:14px 0}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:900px){.hero .wrap,.cmp-wrap,.book{grid-template-columns:1fr}.kits,.steps{grid-template-columns:repeat(2,1fr)}.terms{grid-template-columns:1fr}.nav nav{display:none}.summary{position:static}}
+@media(max-width:560px){.kits,.steps,.row{grid-template-columns:1fr}footer .wrap{grid-template-columns:1fr}section{padding:48px 0}.hero{padding:48px 0 40px}}
+</style>
+</head>
+<body>
+
+<div class="beta"><b>Bản thử nghiệm</b> – Dự án khởi nghiệp của Nhóm 14, Trường Đại học Tài chính – Marketing. Đơn đặt lịch chỉ được xác nhận sau khi Digi Di liên hệ lại.</div>
+
+<header class="nav"><div class="wrap">
+  <a href="#" class="logo">Digi <span>Di</span></a>
+  <nav>
+    <a href="#chon-may">Chọn máy</a>
+    <a href="#truoc-sau">Trước/Sau</a>
+    <a href="#cach-thue">Cách thuê</a>
+    <a href="#bang-gia">Bảng giá & điều khoản</a>
+    <a href="#hoi-dap">Hỏi đáp</a>
+  </nav>
+  <a href="#dat-lich" class="btn btn-primary btn-sm">Đặt lịch</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="eyebrow">📍 Giao nhận tại TP.HCM · Bắt đầu từ khu vực Quận 7 cũ</span>
+    <h1>Chọn màu ảnh bạn thích. Máy giao tận tay. <em>Nhận ảnh đẹp trong 24 giờ.</em></h1>
+    <p class="lead">Thuê máy ảnh theo phong cách màu, không cần rành thông số. Trả máy xong, bạn nhận lại bộ ảnh đã lọc và chỉnh màu cơ bản miễn phí qua Google Drive.</p>
+    <div class="hero-cta">
+      <a href="#chon-may" class="btn btn-primary">Xem 5 máy đang có</a>
+      <a href="#bang-gia" class="btn btn-ghost">Xem bảng giá</a>
+    </div>
+  </div>
+  <div class="trust">
+    <div><span class="ic">✨</span><p><b>Hậu kỳ cơ bản miễn phí</b><small>Lọc ảnh, chỉnh sáng, đồng bộ màu. Gửi link Google Drive trong 24 giờ sau khi trả máy.</small></p></div>
+    <div><span class="ic">🧾</span><p><b>Giá và mức bồi thường công khai</b><small>Biết trước tổng chi phí, phí trả trễ và mức bồi thường theo từng loại hư hỏng.</small></p></div>
+    <div><span class="ic">🎥</span><p><b>Quay video tình trạng máy</b><small>Cùng bạn quay video lúc giao và lúc nhận máy để đối chiếu khi cần.</small></p></div>
+    <div><span class="ic">🪪</span><p><b>Không giữ giấy tờ bản gốc</b><small>Chọn xác thực điện tử (CCCD gắn chip, VNeID) hoặc đặt cọc chuyển khoản.</small></p></div>
+  </div>
+</div></section>
+
+<section id="chon-may"><div class="wrap">
+  <div class="sec-head">
+    <h2>Chọn máy theo màu ảnh, không theo thông số</h2>
+    <p>Mỗi máy kèm ảnh mẫu chụp bằng dòng máy đó. Thích màu ảnh nào thì chọn máy đó.</p>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="cams"></div>
+</div></section>
+
+<section id="truoc-sau" class="alt"><div class="wrap">
+  <div class="sec-head">
+    <h2>Ảnh trước và sau khi Digi Di chỉnh</h2>
+    <p>Chạm hoặc kéo trên ảnh để so sánh ảnh gốc từ máy với ảnh sau hậu kỳ cơ bản.</p>
+  </div>
+  <div class="cmp-wrap">
+    <div>
+      <div class="cmp" id="cmp">
+        <div class="layer" id="cmpAfter"></div>
+        <div class="layer before" id="cmpBefore"></div>
+        <div class="handle" id="cmpHandle">◀▶</div>
+        <span class="lbl l">TRƯỚC</span><span class="lbl r">SAU</span>
+        <input type="range" min="0" max="100" value="50" id="cmpRange" aria-label="Kéo để so sánh ảnh trước và sau">
+      </div>
+      <div class="pairs" id="pairs"></div>
+    </div>
+    <div class="cmp-note">
+      <h3>Hậu kỳ cơ bản gồm</h3>
+      <ul>
+        <li>Lọc bỏ ảnh mờ, nhắm mắt, trùng lặp</li>
+        <li>Chỉnh sáng, cân bằng trắng</li>
+        <li>Đồng bộ màu cho cả bộ ảnh</li>
+        <li>Làm nét nhẹ</li>
+      </ul>
+      <p class="hint" style="margin-top:14px" id="cmpCaption"></p>
+    </div>
+  </div>
+</div></section>
+
+<section id="kit"><div class="wrap">
+  <div class="sec-head">
+    <h2>Bộ kit theo dịp</h2>
+    <p>Máy phù hợp với từng dịp, kèm video hướng dẫn ngắn qua mã QR cho người mới.</p>
+  </div>
+  <div class="kits">
+    <div class="kit"><span class="emo">🎓</span><h3>Kit Kỷ yếu</h3><p>Canon R100 hoặc Canon M10. Hướng dẫn chụp chân dung, gợi ý tạo dáng.</p><button class="btn btn-ghost btn-sm" data-pick="r100">Chọn kit này</button></div>
+    <div class="kit"><span class="emo">🌲</span><h3>Kit Đà Lạt</h3><p>Canon IXY 800 IS hoặc Fujifilm X100. Hướng dẫn chụp phong cảnh và du lịch.</p><button class="btn btn-ghost btn-sm" data-pick="x100">Chọn kit này</button></div>
+    <div class="kit"><span class="emo">🎬</span><h3>Kit Quay TikTok</h3><p>Sony ZV-E10. Hướng dẫn bố cục và thiết lập quay video.</p><button class="btn btn-ghost btn-sm" data-pick="zve10">Chọn kit này</button></div>
+    <div class="kit soon"><span class="emo">🎤</span><h3>Kit Concert</h3><p>Chụp dưới ánh sáng sân khấu. Ra mắt khi có thêm thiết bị phù hợp.</p><span class="tag">Sắp ra mắt</span></div>
+  </div>
+</div></section>
+
+<section id="cach-thue" class="alt"><div class="wrap">
+  <div class="sec-head"><h2>Thuê máy trong 4 bước</h2></div>
+  <div class="steps">
+    <div class="step"><h3>Chọn máy</h3><p>Xem ảnh mẫu và chọn máy theo phong cách màu bạn thích.</p></div>
+    <div class="step"><h3>Đặt lịch</h3><p>Điền biểu mẫu bên dưới. Digi Di xác nhận lịch trống và tổng chi phí qua Zalo.</p></div>
+    <div class="step"><h3>Nhận máy</h3><p>Giao tận nơi hoặc tự đến lấy. Cùng quay video tình trạng máy, xác thực điện tử hoặc đặt cọc.</p></div>
+    <div class="step"><h3>Trả máy, nhận ảnh</h3><p>Trả máy đúng hẹn. Trong 24 giờ, bạn nhận link Google Drive bộ ảnh đã chỉnh.</p></div>
+  </div>
+</div></section>
+
+<section id="bang-gia" class="dark"><div class="wrap">
+  <div class="sec-head">
+    <h2>Bảng giá và điều khoản, công khai trước khi đặt</h2>
+    <p>Không phí ẩn. Mọi khoản bồi thường đều đối chiếu với video tình trạng máy lúc giao và lúc nhận.</p>
+  </div>
+  <div class="terms">
+    <div class="tcard">
+      <h3>📷 Giá thuê</h3>
+      <table id="priceTable"><thead><tr><th>Thiết bị</th><th>Giá/ngày</th></tr></thead><tbody></tbody></table>
+      <p class="note">Một ngày thuê tính từ giờ nhận máy đến cùng giờ hôm sau. <b>Từ ngày thứ 2 trở đi giảm 10% giá mỗi ngày.</b> Đã gồm hậu kỳ cơ bản miễn phí. Hậu kỳ nâng cao: 35.000đ/đơn.</p>
+    </div>
+    <div class="tcard">
+      <h3>🛵 Phí giao nhận (2 chiều)</h3>
+      <table id="feeTable"><thead><tr><th>Khoảng cách</th><th>Phí</th></tr></thead><tbody></tbody></table>
+      <p class="note">Khoảng cách tính từ điểm giao nhận của Digi Di.</p>
+    </div>
+    <div class="tcard">
+      <h3>🪪 Xác thực hoặc đặt cọc – bạn chọn</h3>
+      <div class="opt">
+        <div><b>Xác thực điện tử:</b> CCCD gắn chip hoặc VNeID. Không giữ giấy tờ bản gốc. Dữ liệu xác thực được xóa ngay khi hoàn tất đơn.</div>
+        <div><b>Đặt cọc chuyển khoản:</b> 30% giá trị máy, số tiền cụ thể được báo khi xác nhận đơn. Hoàn lại trong ngày trả máy sau khi kiểm tra.</div>
+      </div>
+    </div>
+    <div class="tcard">
+      <h3>⏰ Trả trễ</h3>
+      <table>
+        <tr><th>Trễ so với giờ hẹn</th><th>Phí</th></tr>
+        <tr><td>Dưới 1 giờ</td><td>Miễn phí</td></tr>
+        <tr><td>Từ 1 đến 6 giờ</td><td>50% giá 1 ngày</td></tr>
+        <tr><td>Trên 6 giờ</td><td>Tính thêm 1 ngày</td></tr>
+      </table>
+    </div>
+    <div class="tcard wide">
+      <h3>🛠️ Mức bồi thường theo loại hư hỏng</h3>
+      <table>
+        <tr><th>Tình trạng khi trả máy</th><th>Trách nhiệm của khách</th></tr>
+        <tr><td>Hao mòn thông thường, trầy rất nhẹ không ảnh hưởng sử dụng</td><td>Không bồi thường</td></tr>
+        <tr><td>Trầy xước rõ trên thân máy hoặc màn hình, máy vẫn hoạt động</td><td>100.000–300.000đ tùy mức độ</td></tr>
+        <tr><td>Hỏng bộ phận (màn hình, nút bấm, cửa pin, ngàm ống kính…)</td><td>Chi phí sửa thực tế, có hóa đơn</td></tr>
+        <tr><td>Vào nước, rơi vỡ, máy không hoạt động</td><td>Chi phí sửa thực tế; không sửa được thì theo giá trị máy</td></tr>
+        <tr><td>Mất máy hoặc phụ kiện</td><td>Theo giá máy cũ trên thị trường, Digi Di báo trước khi giao máy</td></tr>
+        <tr><td>Lỗi có sẵn của máy, không do người dùng</td><td>Không bồi thường – Digi Di đổi máy hoặc hoàn tiền</td></tr>
+      </table>
+    </div>
+    <div class="tcard wide">
+      <h3>↩️ Hủy đơn</h3>
+      <table>
+        <tr><th>Thời điểm</th><th>Hoàn tiền</th></tr>
+        <tr><td>Hủy trước giờ giao từ 24 giờ trở lên</td><td>Hoàn 100%</td></tr>
+        <tr><td>Hủy trong vòng 24 giờ trước giờ giao</td><td>Hoàn 50%</td></tr>
+        <tr><td>Digi Di không giao được máy đúng hẹn</td><td>Hoàn 100%</td></tr>
+      </table>
+    </div>
+  </div>
+</div></section>
+
+<section id="dat-lich"><div class="wrap">
+  <div class="sec-head">
+    <h2>Đặt lịch thuê máy</h2>
+    <p>Tạm tính cập nhật ngay khi bạn chọn. Đơn chỉ được xác nhận sau khi Digi Di liên hệ lại qua Zalo.</p>
+  </div>
+  <div class="book">
+    <form id="bookForm" novalidate>
+      <div class="row">
+        <div><label class="fl" for="fName">Họ và tên <span class="req">*</span></label><input type="text" id="fName" autocomplete="name"></div>
+        <div><label class="fl" for="fZalo">Số Zalo <span class="req">*</span></label><input type="tel" id="fZalo" placeholder="09xx xxx xxx" autocomplete="tel"></div>
+      </div>
+      <div><label class="fl" for="fCam">Máy muốn thuê <span class="req">*</span></label><select id="fCam"></select></div>
+      <div class="row">
+        <div><label class="fl" for="fStart">Ngày nhận máy <span class="req">*</span></label><input type="date" id="fStart"></div>
+        <div><label class="fl" for="fEnd">Ngày trả máy <span class="req">*</span></label><input type="date" id="fEnd"></div>
+      </div>
+      <div>
+        <span class="fl">Hình thức nhận máy <span class="req">*</span></span>
+        <div class="radios">
+          <label><input type="radio" name="fShip" value="ship" checked> Giao tận nơi</label>
+          <label><input type="radio" name="fShip" value="self"> Tự đến lấy và trả (miễn phí)</label>
+        </div>
+      </div>
+      <div id="shipBox" class="row">
+        <div><label class="fl" for="fDist">Khoảng cách ước tính</label><select id="fDist"></select></div>
+        <div><label class="fl" for="fArea">Khu vực nhận máy <span class="req">*</span></label><input type="text" id="fArea" placeholder="Ví dụ: phường Tân Thuận, TP.HCM"></div>
+      </div>
+      <div>
+        <span class="fl">Hình thức xác thực <span class="req">*</span></span>
+        <div class="radios">
+          <label><input type="radio" name="fVerify" value="Xác thực điện tử (CCCD gắn chip / VNeID)" checked> Xác thực điện tử</label>
+          <label><input type="radio" name="fVerify" value="Đặt cọc chuyển khoản (30% giá trị máy)"> Đặt cọc chuyển khoản</label>
+        </div>
+      </div>
+      <div>
+        <label class="fl" for="fPost">Bạn có muốn hậu kỳ nâng cao không?</label>
+        <select id="fPost">
+          <option value="no">Không, hậu kỳ cơ bản miễn phí là đủ</option>
+          <option value="yes">Có – 35.000đ/đơn (chỉnh da, xóa vật thể, chỉnh màu riêng)</option>
+          <option value="ask">Cần tư vấn thêm</option>
+        </select>
+        <p class="hint">Hậu kỳ nâng cao 35.000đ cho mỗi đơn, được cộng vào tạm tính khi bạn chọn "Có".</p>
+      </div>
+      <div>
+        <label class="fl" for="fSource">Bạn biết Digi Di qua kênh nào? <span class="req">*</span></label>
+        <select id="fSource">
+          <option value="">– Chọn một –</option>
+          <option>TikTok</option><option>Facebook</option><option>Instagram</option>
+          <option>Bạn bè giới thiệu</option><option>Hội nhóm, câu lạc bộ trường</option><option>Khác</option>
+        </select>
+      </div>
+      <div><label class="fl" for="fNote">Ghi chú (không bắt buộc)</label><textarea id="fNote" rows="3" placeholder="Dịp chụp, giờ nhận máy mong muốn..."></textarea></div>
+      <label class="consent"><input type="checkbox" id="fConsent"><span>Tôi đồng ý để Digi Di thu thập họ tên, số Zalo và thông tin xác thực nhằm xác nhận, giao nhận đơn thuê. Thông tin chỉ dùng cho đơn thuê này, không chia sẻ cho bên thứ ba và được xóa sau khi hoàn tất đơn.</span></label>
+      <p class="err" id="err"></p>
+      <button type="submit" class="btn btn-primary">Gửi yêu cầu đặt lịch</button>
+    </form>
+
+    <aside class="summary">
+      <h3>Tạm tính</h3>
+      <div class="sline"><span>Máy</span><span id="sCam">–</span></div>
+      <div class="sline"><span>Số ngày thuê</span><span id="sDays">–</span></div>
+      <div class="sline"><span>Tiền thuê</span><span id="sRent">–</span></div>
+      <div class="sline"><span>Phí giao nhận</span><span id="sShip">–</span></div>
+      <div class="sline"><span>Hậu kỳ cơ bản</span><span class="free">Miễn phí</span></div>
+      <div class="sline"><span>Hậu kỳ nâng cao</span><span id="sPost">–</span></div>
+      <div class="stotal"><span>Tổng</span><span id="sTotal">–</span></div>
+      <p class="hint" style="margin-top:12px">Đã trừ giảm 10% từ ngày thứ 2. Chưa gồm tiền cọc (nếu chọn đặt cọc, được hoàn lại khi trả máy).</p>
+    </aside>
+  </div>
+</div></section>
+
+<section id="hoi-dap" class="alt"><div class="wrap">
+  <div class="sec-head"><h2>Câu hỏi thường gặp</h2></div>
+  <div class="faq">
+    <details><summary>Hậu kỳ miễn phí gồm những gì?</summary><p>Lọc ảnh, chỉnh sáng, cân bằng màu và làm nét cơ bản cho toàn bộ ảnh. Chỉnh da, xóa vật thể hoặc chỉnh màu theo yêu cầu riêng thuộc gói hậu kỳ nâng cao, giá 35.000đ/đơn.</p></details>
+    <details><summary>Tôi không muốn gửi CCCD thì sao?</summary><p>Bạn có thể chọn đặt cọc chuyển khoản (30% giá trị máy) thay cho xác thực điện tử. Tiền cọc được hoàn lại trong ngày trả máy sau khi kiểm tra.</p></details>
+    <details><summary>Ảnh của tôi được lưu bao lâu?</summary><p>Ảnh được xóa khỏi thẻ nhớ và kho lưu trữ của Digi Di sau 7 ngày kể từ khi gửi link cho bạn. Hãy tải ảnh về trong thời gian này.</p></details>
+    <details><summary>Nếu tôi làm trầy máy thì sao?</summary><p>Mức bồi thường được công bố trước trong bảng điều khoản và đối chiếu với video tình trạng máy quay cùng bạn lúc giao và lúc nhận.</p></details>
+    <details><summary>Tôi chưa biết dùng máy ảnh?</summary><p>Mỗi máy có mã QR dẫn đến video hướng dẫn ngắn về các thao tác cơ bản.</p></details>
+    <details><summary>Nếu máy bị lỗi khi đang dùng?</summary><p>Nếu lỗi không do người dùng, Digi Di đổi máy khác hoặc hoàn tiền phần thời gian chưa sử dụng.</p></details>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div>
+    <p><b>Digi Di</b> – Chọn màu ảnh bạn thích, nhận ảnh đẹp trong 24 giờ.</p>
+    <p>Dự án khởi nghiệp của Nhóm 14, lớp TH_25DMC08, Trường Đại học Tài chính – Marketing. Trang đang trong giai đoạn thử nghiệm.</p>
+    <p>Toàn bộ ảnh máy và ảnh mẫu trên trang do Nhóm 14 tự chụp.</p>
+  </div>
+  <div>
+    <p><b>Liên hệ</b></p>
+    <p>Kênh Zalo và Instagram chính thức của Digi Di được công bố khi bắt đầu nhận đơn thử nghiệm (16/12/2026).</p>
+    <p>Thông tin cá nhân được xử lý theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15.</p>
+  </div>
+</div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal-box">
+    <h3 id="mTitle">Đã ghi nhận yêu cầu ✅</h3>
+    <p class="hint">Mã đơn: <b id="mCode"></b>. Hãy sao chép hoặc chụp màn hình nội dung dưới đây và gửi cho Digi Di để được xác nhận lịch trống và tổng chi phí.</p>
+    <pre id="mText"></pre>
+    <div class="modal-actions">
+      <button class="btn btn-primary btn-sm" id="mCopy" type="button">Sao chép nội dung</button>
+      <a class="btn btn-ghost btn-sm" id="mZalo" target="_blank" rel="noopener">Mở Zalo Digi Di</a>
+      <a class="btn btn-ghost btn-sm" id="mForm" target="_blank" rel="noopener">Gửi qua Google Form</a>
+      <button class="btn btn-ghost btn-sm" id="mClose" type="button">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* CẤU HÌNH (không bắt buộc sửa)
+   zalo: số Zalo nhận đơn, ví dụ "0901234567" – để trống thì ẩn nút Zalo
+   googleForm: link Google Form – để trống thì ẩn nút
+   image: ảnh lớn đầu thẻ máy; samples: 3 ô ảnh nhỏ bên dưới
+   credit: dòng ghi chú nguồn ảnh – để "" thì không hiện
+   pairs: before = ảnh gốc, after = ảnh đã chỉnh (cùng một khung hình) */
+const CONFIG = {
+  zalo: "",
+  googleForm: "",
+  postFee: 35000,
+  cameras: [
+    { id: "ixy",   name: "Canon IXY 800 IS", price: 170000, group: "travel",
+      tag: "Digicam hoài cổ", desc: "Màu ảnh hoài cổ kiểu máy CCD, hiệu ứng flash đặc trưng.",
+      use: "Du lịch, đi chơi",
+      image: "https://i.ibb.co/r2C2h9hf/IMG-1585.jpg",
+      samples: [
+        "https://i.ibb.co/vx9XBSdC/IMG-1936.jpg",
+        "https://i.ibb.co/xNz28Jv/IMG-2110.jpg",
+        "https://i.ibb.co/XrYxDsV0/IMG-1328.jpg"
+      ], credit: "" },
+    { id: "m10",   name: "Canon M10", price: 180000, group: "portrait",
+      tag: "Tự nhiên, trẻ trung", desc: "Màu ảnh tự nhiên, trẻ trung.",
+      use: "Chân dung, lưu giữ kỷ niệm",
+      image: "https://i.ibb.co/j9VLX9MS/IMG-1590.jpg",
+      samples: [
+        "https://i.ibb.co/YFPWKV5S/IMG-1421.jpg",
+        "https://i.ibb.co/bgPht0J9/IMG-1013.jpg",
+        "https://i.ibb.co/1GVXbc39/IMG-1305.jpg"
+      ], credit: "" },
+    { id: "r100",  name: "Canon R100", price: 200000, group: "portrait",
+      tag: "Chân dung rõ nét", desc: "Ảnh chân dung rõ nét.",
+      use: "Kỷ yếu, hoạt động ngoại khóa",
+      image: "https://i.ibb.co/WNBN8h3x/IMG-1594.jpg",
+      samples: [
+        "https://i.ibb.co/H1kzCWX/IMG-7446.jpg",
+        "https://i.ibb.co/KjcQLwf0/IMG-7477.jpg",
+        "https://i.ibb.co/nMvkmFGs/IMG-4527.jpg"
+      ], credit: "" },
+    { id: "zve10", name: "Sony ZV-E10", price: 250000, group: "video",
+      tag: "Quay video, vlog", desc: "Dòng máy thiết kế cho quay video và vlog.",
+      use: "TikTok, sáng tạo nội dung",
+      image: "https://i.ibb.co/KjJJ36yv/IMG-1601.jpg",
+      samples: [
+        "https://i.ibb.co/p6PsDw4g/IMG-1602.jpg",
+        "https://i.ibb.co/sdys9YPB/IMG-1604.jpg",
+        "https://i.ibb.co/gZ5MDJQD/IMG-1603.jpg"
+      ], credit: "" },
+    { id: "x100",  name: "Fujifilm X100", price: 280000, group: "travel",
+      tag: "Màu phim", desc: "Màu phim giàu tính thẩm mỹ.",
+      use: "Du lịch, nhiếp ảnh cá nhân",
+      image: "https://i.ibb.co/XZxVbMXC/IMG-1605.jpg",
+      samples: [
+        "https://i.ibb.co/Z6Vp3x2r/IMG-1606.jpg",
+        "https://i.ibb.co/Y7YZZc11/IMG-1607.jpg",
+        "https://i.ibb.co/3mb7BJ9c/IMG-1608.jpg"
+      ], credit: "" }
+  ],
+  shipFees: [
+    { label: "Dưới 5 km",      fee: 30000, text: "30.000đ" },
+    { label: "Từ 5 đến 10 km", fee: 40000, text: "40.000đ" },
+    { label: "Trên 10 km",     fee: 50000, text: "50.000đ hoặc báo giá riêng" }
+  ],
+  pairs: [
+    { name: "Ảnh 1",
+      before: "https://i.ibb.co/BHDd6Qnj/IMG-7373.jpg",
+      after:  "https://i.ibb.co/vCbx4yDT/IMG-5742.jpg",
+      caption: "Ảnh do nhóm tự chụp, chỉnh bằng Lightroom (chỉnh tự động) và preset Digi Di." }
+  ]
+};
+
+/* Ảnh không tải được thì hiện "Ảnh đang cập nhật" thay vì biểu tượng ảnh vỡ */
+function imgFail(el) {
+  const d = document.createElement("div");
+  d.className = "ph" + (el.classList.contains("photo") ? " photo" : "");
+  d.textContent = "Ảnh đang cập nhật";
+  el.replaceWith(d);
+}
+
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString("vi-VN") + "đ";
+const ph = (t, cls = "") => `<div class="ph ${cls}">${t}</div>`;
+
+const GROUPS = [["all", "Tất cả"], ["travel", "Du lịch, đi chơi"], ["portrait", "Chân dung, kỷ yếu"], ["video", "Video, TikTok"]];
+$("chips").innerHTML = GROUPS.map(([k, v], i) =>
+  `<button type="button" class="chip${i === 0 ? " active" : ""}" data-g="${k}">${v}</button>`).join("");
+
+$("cams").innerHTML = CONFIG.cameras.map(c => {
+  const img = c.image
+    ? `<img class="photo" src="${c.image}" alt="${c.name}" onerror="imgFail(this)">`
+    : ph(`📷 ${c.name}<br>Ảnh đang cập nhật`, "photo");
+  const samples = (c.samples || []).map((s, i) => s
+    ? `<img src="${s}" alt="Ảnh mẫu ${i + 1} – ${c.name}" loading="lazy" onerror="imgFail(this)">`
+    : ph(`Ảnh mẫu ${i + 1}<br>đang cập nhật`)).join("");
+  const credit = c.credit ? `<p class="credit">${c.credit}</p>` : "";
+  return `<article class="cam" data-group="${c.group}">${img}
+    <div class="cam-body">
+      <span class="tag">${c.tag}</span>
+      <h3>${c.name}</h3>
+      <p>${c.desc}</p>
+      <p><b>Hợp với:</b> ${c.use}</p>
+      <div class="samples">${samples}</div>
+      ${credit}
+      <div class="cam-foot">
+        <span class="price">${fmt(c.price)}<small>/ngày</small></span>
+        <button type="button" class="btn btn-primary btn-sm" data-pick="${c.id}">Chọn máy này</button>
+      </div>
+    </div></article>`;
+}).join("");
+
+$("chips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  document.querySelectorAll("#chips .chip").forEach(x => x.classList.toggle("active", x === b));
+  document.querySelectorAll(".cam").forEach(card =>
+    card.style.display = (b.dataset.g === "all" || card.dataset.group === b.dataset.g) ? "" : "none");
+});
+
+$("priceTable").querySelector("tbody").innerHTML =
+  CONFIG.cameras.map(c => `<tr><td>${c.name}</td><td>${fmt(c.price)}</td></tr>`).join("");
+$("feeTable").querySelector("tbody").innerHTML =
+  CONFIG.shipFees.map(f => `<tr><td>${f.label}</td><td>${f.text}</td></tr>`).join("") +
+  `<tr><td>Tự đến lấy và trả</td><td>Miễn phí</td></tr>`;
+
+/* So sánh trước/sau: chạm hoặc kéo ở bất kỳ đâu trên ảnh */
+const cmp = $("cmp"), bef = $("cmpBefore"), aft = $("cmpAfter"), handle = $("cmpHandle"), range = $("cmpRange");
+function sizeBefore() { if (bef.firstElementChild) bef.firstElementChild.style.width = cmp.clientWidth + "px"; }
+function setPos(p) {
+  p = Math.max(0, Math.min(100, p));
+  bef.style.width = p + "%";
+  handle.style.left = p + "%";
+  range.value = p;
+}
+let dragging = false;
+function posFromEvent(e) { const r = cmp.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; }
+cmp.addEventListener("pointerdown", e => { dragging = true; setPos(posFromEvent(e)); try { cmp.setPointerCapture(e.pointerId); } catch (_) {} });
+cmp.addEventListener("pointermove", e => { if (dragging) setPos(posFromEvent(e)); });
+["pointerup", "pointercancel", "pointerleave"].forEach(t => cmp.addEventListener(t, () => dragging = false));
+range.addEventListener("input", e => setPos(+e.target.value));
+
+function renderPair(i) {
+  const p = CONFIG.pairs[i];
+  cmp.style.aspectRatio = "";
+  aft.innerHTML = p.after ? `<img src="${p.after}" alt="Ảnh sau khi chỉnh">` : ph("ẢNH ĐÃ CHỈNH<br><small>đang cập nhật</small>", "ph-after");
+  bef.innerHTML = p.before ? `<img src="${p.before}" alt="Ảnh gốc chưa chỉnh">` : ph("ẢNH GỐC<br><small>đang cập nhật</small>", "ph-before");
+  const a = aft.querySelector("img");
+  if (a) {
+    const fit = () => { if (a.naturalWidth) { cmp.style.aspectRatio = a.naturalWidth + " / " + a.naturalHeight; sizeBefore(); } };
+    a.onload = fit;
+    if (a.complete) fit();
+  }
+  $("cmpCaption").textContent = (p.before && p.after)
+    ? p.caption
+    : "Ảnh trước/sau thật sẽ được cập nhật sau buổi chụp thử của nhóm.";
+  document.querySelectorAll("#pairs .chip").forEach((b, j) => b.classList.toggle("active", j === i));
+  setPos(50);
+  sizeBefore();
+}
+if (CONFIG.pairs.length > 1) {
+  $("pairs").innerHTML = CONFIG.pairs.map((p, i) => `<button type="button" class="chip" data-i="${i}">${p.name}</button>`).join("");
+  $("pairs").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) renderPair(+b.dataset.i); });
+}
+window.addEventListener("resize", sizeBefore);
+renderPair(0);
+
+const fCam = $("fCam"), fDist = $("fDist"), fStart = $("fStart"), fEnd = $("fEnd");
+fCam.innerHTML = `<option value="">– Chọn máy –</option>` +
+  CONFIG.cameras.map(c => `<option value="${c.id}">${c.name} – ${fmt(c.price)}/ngày</option>`).join("");
+fDist.innerHTML = CONFIG.shipFees.map((f, i) => `<option value="${i}">${f.label} – ${fmt(f.fee)}</option>`).join("");
+
+const iso = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+fStart.min = fEnd.min = iso(new Date());
+
+function rentDays() {
+  if (!fStart.value || !fEnd.value) return null;
+  const d = (new Date(fEnd.value) - new Date(fStart.value)) / 86400000;
+  return d < 0 ? -1 : Math.max(1, Math.round(d));
+}
+function update() {
+  const c = CONFIG.cameras.find(x => x.id === fCam.value);
+  const self = document.querySelector('input[name="fShip"]:checked').value === "self";
+  $("shipBox").style.display = self ? "none" : "";
+  const fee = self ? 0 : CONFIG.shipFees[+fDist.value].fee;
+  const n = rentDays();
+  const rent = c && n > 0 ? c.price + Math.round(c.price * 0.9) * (n - 1) : null;
+  const post = $("fPost").value === "yes" ? CONFIG.postFee : 0;
+  $("sCam").textContent = c ? c.name : "–";
+  $("sDays").textContent = n > 0 ? n + " ngày" : (n === -1 ? "Ngày trả phải sau ngày nhận" : "–");
+  $("sRent").textContent = rent === null ? "–" : (n === 1 ? fmt(rent)
+    : `${fmt(c.price)} + ${fmt(Math.round(c.price * 0.9))} × ${n - 1} = ${fmt(rent)}`);
+  $("sPost").textContent = post ? fmt(post) : "Không";
+  $("sShip").textContent = self ? "Miễn phí (tự đến)" : fmt(fee);
+  $("sTotal").textContent = rent !== null ? fmt(rent + fee + post) : "–";
+  return { c, n, fee, rent, self, post };
+}
+fStart.addEventListener("change", () => { if (fStart.value) fEnd.min = fStart.value; update(); });
+$("bookForm").addEventListener("input", update);
+$("bookForm").addEventListener("change", update);
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-pick]"); if (!b) return;
+  fCam.value = b.dataset.pick; update();
+  if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "chon-kit-" + b.dataset.pick, title: "Chọn kit", event: true });
+  $("dat-lich").scrollIntoView({ behavior: "smooth" });
+});
+
+$("bookForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const s = update(), errs = [];
+  const zalo = $("fZalo").value.replace(/[\s.]/g, "");
+  if (!$("fName").value.trim()) errs.push("họ tên");
+  if (!/^0\d{9}$/.test(zalo)) errs.push("số Zalo hợp lệ (10 số, bắt đầu bằng 0)");
+  if (!s.c) errs.push("máy muốn thuê");
+  if (!(s.n > 0)) errs.push("ngày nhận và ngày trả hợp lệ");
+  if (!s.self && !$("fArea").value.trim()) errs.push("khu vực nhận máy");
+  if (!$("fSource").value) errs.push("kênh bạn biết đến Digi Di");
+  if (!$("fConsent").checked) errs.push("xác nhận đồng ý xử lý dữ liệu");
+  const err = $("err");
+  if (errs.length) { err.textContent = "Vui lòng bổ sung: " + errs.join(", ") + "."; err.style.display = "block"; return; }
+  err.style.display = "none";
+
+  const code = "DD-" + Date.now().toString().slice(-6);
+  const vd = d => d.split("-").reverse().join("/");
+  const verify = document.querySelector('input[name="fVerify"]:checked').value;
+  const lines = [
+    `ĐƠN ĐẶT LỊCH DIGI DI – ${code}`,
+    `Họ tên: ${$("fName").value.trim()}`,
+    `Zalo: ${zalo}`,
+    `Máy: ${s.c.name} (${fmt(s.c.price)}/ngày)`,
+    `Nhận: ${vd(fStart.value)} – Trả: ${vd(fEnd.value)} (${s.n} ngày)`,
+    s.self ? "Nhận máy: Tự đến lấy và trả"
+           : `Nhận máy: Giao tận nơi – ${$("fArea").value.trim()} (${CONFIG.shipFees[+fDist.value].label}, phí ${fmt(s.fee)})`,
+    `Xác thực: ${verify}`,
+    `Hậu kỳ nâng cao: ${$("fPost").selectedOptions[0].text}`,
+    `Biết Digi Di qua: ${$("fSource").value}`
+  ];
+  if ($("fNote").value.trim()) lines.push(`Ghi chú: ${$("fNote").value.trim()}`);
+  lines.push(`Tiền thuê: ${fmt(s.rent)} (đã giảm 10% từ ngày thứ 2)`);
+  lines.push(`Tạm tính: ${fmt(s.rent + s.fee + s.post)} (chưa gồm cọc)`);
+
+  $("mCode").textContent = code;
+  $("mText").textContent = lines.join("\n");
+  const z = $("mZalo"), f = $("mForm");
+  z.style.display = CONFIG.zalo ? "" : "none"; if (CONFIG.zalo) z.href = "https://zalo.me/" + CONFIG.zalo;
+  f.style.display = CONFIG.googleForm ? "" : "none"; if (CONFIG.googleForm) f.href = CONFIG.googleForm;
+  $("modal").classList.add("show");
+  if (window.goatcounter && window.goatcounter.count) {
+    window.goatcounter.count({ path: "gui-dat-lich-" + s.c.id, title: "Gửi yêu cầu đặt lịch: " + s.c.name, event: true });
+  }
+});
+
+$("mCopy").addEventListener("click", async () => {
+  const text = $("mText").textContent, btn = $("mCopy");
+  try { await navigator.clipboard.writeText(text); }
+  catch (_) {
+    const t = document.createElement("textarea"); t.value = text; document.body.appendChild(t);
+    t.select(); document.execCommand("copy"); t.remove();
+  }
+  btn.textContent = "Đã sao chép ✓"; setTimeout(() => btn.textContent = "Sao chép nội dung", 2000);
+});
+$("mClose").addEventListener("click", () => $("modal").classList.remove("show"));
+$("modal").addEventListener("click", e => { if (e.target.id === "modal") $("modal").classList.remove("show"); });
+
+update();
+</script>
+<script data-goatcounter="https://digidi-nhom14.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"32025ce925814db6adf135e23f853254","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"32025ce925814db6adf135e23f853254","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
