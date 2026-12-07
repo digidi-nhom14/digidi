@@ -252,7 +252,7 @@ footer b{color:#fff}
     <div class="tcard">
       <h3>📷 Giá thuê</h3>
       <table id="priceTable"><thead><tr><th>Thiết bị</th><th>Giá/ngày</th></tr></thead><tbody></tbody></table>
-      <p class="note">Một ngày thuê tính từ giờ nhận máy đến cùng giờ hôm sau. Đã gồm hậu kỳ cơ bản miễn phí.</p>
+      <p class="note">Một ngày thuê tính từ giờ nhận máy đến cùng giờ hôm sau. <b>Từ ngày thứ 2 trở đi giảm 10% giá mỗi ngày.</b> Đã gồm hậu kỳ cơ bản miễn phí. Hậu kỳ nâng cao: 35.000đ/đơn.</p>
     </div>
     <div class="tcard">
       <h3>🛵 Phí giao nhận (2 chiều)</h3>
@@ -336,11 +336,11 @@ footer b{color:#fff}
       <div>
         <label class="fl" for="fPost">Bạn có muốn hậu kỳ nâng cao không?</label>
         <select id="fPost">
-          <option>Không, hậu kỳ cơ bản miễn phí là đủ</option>
-          <option>Có (chỉnh da, xóa vật thể, chỉnh màu riêng) – báo giá sau</option>
-          <option>Cần tư vấn thêm</option>
+          <option value="no">Không, hậu kỳ cơ bản miễn phí là đủ</option>
+          <option value="yes">Có – 35.000đ/đơn (chỉnh da, xóa vật thể, chỉnh màu riêng)</option>
+          <option value="ask">Cần tư vấn thêm</option>
         </select>
-        <p class="hint">Hậu kỳ nâng cao báo giá riêng theo số ảnh, chưa tính vào tạm tính.</p>
+        <p class="hint">Hậu kỳ nâng cao 35.000đ cho mỗi đơn, được cộng vào tạm tính khi bạn chọn "Có".</p>
       </div>
       <div>
         <label class="fl" for="fSource">Bạn biết Digi Di qua kênh nào? <span class="req">*</span></label>
@@ -363,8 +363,9 @@ footer b{color:#fff}
       <div class="sline"><span>Tiền thuê</span><span id="sRent">–</span></div>
       <div class="sline"><span>Phí giao nhận</span><span id="sShip">–</span></div>
       <div class="sline"><span>Hậu kỳ cơ bản</span><span class="free">Miễn phí</span></div>
+      <div class="sline"><span>Hậu kỳ nâng cao</span><span id="sPost">–</span></div>
       <div class="stotal"><span>Tổng</span><span id="sTotal">–</span></div>
-      <p class="hint" style="margin-top:12px">Chưa gồm tiền cọc (nếu chọn đặt cọc, được hoàn lại khi trả máy) và phí hậu kỳ nâng cao (nếu có).</p>
+      <p class="hint" style="margin-top:12px">Đã trừ giảm 10% từ ngày thứ 2. Chưa gồm tiền cọc (nếu chọn đặt cọc, được hoàn lại khi trả máy).</p>
     </aside>
   </div>
 </div></section>
@@ -372,7 +373,7 @@ footer b{color:#fff}
 <section id="hoi-dap" class="alt"><div class="wrap">
   <div class="sec-head"><h2>Câu hỏi thường gặp</h2></div>
   <div class="faq">
-    <details><summary>Hậu kỳ miễn phí gồm những gì?</summary><p>Lọc ảnh, chỉnh sáng, cân bằng màu và làm nét cơ bản cho toàn bộ ảnh. Chỉnh da, xóa vật thể hoặc chỉnh màu theo yêu cầu riêng được báo giá riêng.</p></details>
+    <details><summary>Hậu kỳ miễn phí gồm những gì?</summary><p>Lọc ảnh, chỉnh sáng, cân bằng màu và làm nét cơ bản cho toàn bộ ảnh. Chỉnh da, xóa vật thể hoặc chỉnh màu theo yêu cầu riêng thuộc gói hậu kỳ nâng cao, giá 35.000đ/đơn.</p></details>
     <details><summary>Tôi không muốn gửi CCCD thì sao?</summary><p>Bạn có thể chọn đặt cọc chuyển khoản (30% giá trị máy) thay cho xác thực điện tử. Tiền cọc được hoàn lại trong ngày trả máy sau khi kiểm tra.</p></details>
     <details><summary>Ảnh của tôi được lưu bao lâu?</summary><p>Ảnh được xóa khỏi thẻ nhớ và kho lưu trữ của Digi Di sau 7 ngày kể từ khi gửi link cho bạn. Hãy tải ảnh về trong thời gian này.</p></details>
     <details><summary>Nếu tôi làm trầy máy thì sao?</summary><p>Mức bồi thường được công bố trước trong bảng điều khoản và đối chiếu với video tình trạng máy quay cùng bạn lúc giao và lúc nhận.</p></details>
@@ -418,6 +419,7 @@ footer b{color:#fff}
 const CONFIG = {
   zalo: "",
   googleForm: "",
+  postFee: 35000,
   cameras: [
     { id: "ixy",   name: "Canon IXY 800 IS", price: 170000, group: "travel",
       tag: "Digicam hoài cổ", desc: "Màu ảnh hoài cổ kiểu máy CCD, hiệu ứng flash đặc trưng.",
@@ -590,13 +592,16 @@ function update() {
   $("shipBox").style.display = self ? "none" : "";
   const fee = self ? 0 : CONFIG.shipFees[+fDist.value].fee;
   const n = rentDays();
-  const rent = c && n > 0 ? c.price * n : null;
+  const rent = c && n > 0 ? c.price + Math.round(c.price * 0.9) * (n - 1) : null;
+  const post = $("fPost").value === "yes" ? CONFIG.postFee : 0;
   $("sCam").textContent = c ? c.name : "–";
   $("sDays").textContent = n > 0 ? n + " ngày" : (n === -1 ? "Ngày trả phải sau ngày nhận" : "–");
-  $("sRent").textContent = rent !== null ? `${fmt(c.price)} × ${n} = ${fmt(rent)}` : "–";
+  $("sRent").textContent = rent === null ? "–" : (n === 1 ? fmt(rent)
+    : `${fmt(c.price)} + ${fmt(Math.round(c.price * 0.9))} × ${n - 1} = ${fmt(rent)}`);
+  $("sPost").textContent = post ? fmt(post) : "Không";
   $("sShip").textContent = self ? "Miễn phí (tự đến)" : fmt(fee);
-  $("sTotal").textContent = rent !== null ? fmt(rent + fee) : "–";
-  return { c, n, fee, rent, self };
+  $("sTotal").textContent = rent !== null ? fmt(rent + fee + post) : "–";
+  return { c, n, fee, rent, self, post };
 }
 fStart.addEventListener("change", () => { if (fStart.value) fEnd.min = fStart.value; update(); });
 $("bookForm").addEventListener("input", update);
@@ -636,11 +641,12 @@ $("bookForm").addEventListener("submit", e => {
     s.self ? "Nhận máy: Tự đến lấy và trả"
            : `Nhận máy: Giao tận nơi – ${$("fArea").value.trim()} (${CONFIG.shipFees[+fDist.value].label}, phí ${fmt(s.fee)})`,
     `Xác thực: ${verify}`,
-    `Hậu kỳ nâng cao: ${$("fPost").value}`,
+    `Hậu kỳ nâng cao: ${$("fPost").selectedOptions[0].text}`,
     `Biết Digi Di qua: ${$("fSource").value}`
   ];
   if ($("fNote").value.trim()) lines.push(`Ghi chú: ${$("fNote").value.trim()}`);
-  lines.push(`Tạm tính: ${fmt(s.rent + s.fee)} (chưa gồm cọc và hậu kỳ nâng cao)`);
+  lines.push(`Tiền thuê: ${fmt(s.rent)} (đã giảm 10% từ ngày thứ 2)`);
+  lines.push(`Tạm tính: ${fmt(s.rent + s.fee + s.post)} (chưa gồm cọc)`);
 
   $("mCode").textContent = code;
   $("mText").textContent = lines.join("\n");
@@ -668,6 +674,7 @@ $("modal").addEventListener("click", e => { if (e.target.id === "modal") $("moda
 update();
 </script>
 <script data-goatcounter="https://digidi-nhom14.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"32025ce925814db6adf135e23f853254","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"32025ce925814db6adf135e23f853254","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
